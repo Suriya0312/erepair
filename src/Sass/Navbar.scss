@@ -1,0 +1,94 @@
+.navigation {
+  width: 60%;
+  .nav-headings {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+  }
+  .search {
+    border: 1px solid black;
+  }
+}
+.bi-search::before {
+  border: 1px solid black;
+  font-size: 20px;
+  padding: 8px;
+  border-radius: 30px;
+}
+.quote-btn {
+  border: none;
+  background-color: #2fbf71; /* green */
+  border: none;
+}
+
+/* common layer */
+.quote-btn .layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 0;
+}
+.quote-btn .base {
+  top: 0;
+  height: 100%;
+  background: #ffd84d;
+  z-index: 0;
+}
+
+/* top & bottom */
+.quote-btn .top {
+  top: 0;
+  background: #2ab97e;
+}
+
+.quote-btn .bottom {
+  bottom: 0;
+  background: #2ab97e;
+}
+
+/* text */
+.quote-btn .btn-text {
+  z-index: 2;
+  font-weight: 600;
+}
+
+/* 🔥 hover trigger */
+.quote-btn:hover {
+  animation: yellowFill 0.3s ease forwards;
+  animation-delay: 0.4s;
+}
+
+/* split animation */
+.quote-btn:hover .top {
+  animation: splitTop 1s ease forwards;
+}
+
+.quote-btn:hover .bottom {
+  animation: splitBottom 1s ease forwards;
+}
+
+/* keyframes */
+@keyframes splitTop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes splitBottom {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes yellowFill {
+  to {
+    background-color: #ffd84d;
+  }
+}

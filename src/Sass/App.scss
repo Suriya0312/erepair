@@ -1,0 +1,93 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Archivo", "Titillium Web", "Pacifico", sans-serif !important;
+  font-weight: 500;
+}
+.headline-bg {
+  background-color: #20684a;
+  height: 50px;
+  .headline-info {
+    i {
+      font-size: 18px;
+      color: #2ab976;
+    }
+  }
+  hr {
+    height: 35px;
+    width: 1px;
+    border: 0px solid white;
+    background-color: white;
+    color: white;
+    font-weight: bold;
+  }
+  .icons {
+    a {
+      position: relative;
+      height: 38px;
+      width: 38px;
+      text-decoration: none;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff8f;
+      overflow: hidden; // important
+      border: 1px solid #2ab9764e;
+
+      i {
+        color: #ffffff4a;
+        font-size: 15px;
+        position: relative;
+        z-index: 2; // icon always top
+        transition: color 0.3s ease;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background-color: #2ab976;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        z-index: 1;
+        transition: all 0.4s ease-in-out;
+      }
+      &:hover {
+        border-color: #2ab976; // white border
+        color: #fff !important; // icon white
+      }
+
+      &:hover::before {
+        width: 35px;
+        height: 35px;
+        opacity: 1;
+      }
+    }
+  }
+}
+@keyframes iconAnimation {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    background-color: #2ab976;
+  }
+
+  50% {
+    opacity: 0.6;
+    background-color: #2ab976;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+    background-color: #2ab976;
+  }
+}
